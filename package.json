@@ -41,7 +41,7 @@
     }
   },
   "bin": {
-    "hooktape": "./dist/cli.js"
+    "hooktape": "dist/cli.js"
   },
   "files": [
     "dist",
