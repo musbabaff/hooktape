@@ -1,0 +1,23 @@
+name: Provider Request
+description: Request or claim a new webhook provider (e.g., PayTR, Polar, Discord, Brevo).
+labels: ["provider-request", "good first issue", "help wanted"]
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider name
+      placeholder: "e.g. Polar.sh / Discord / PayTR"
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Official webhook signature documentation URL
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: textarea
+    id: events
+    attributes:
+      label: Common event names to include as sample templates
+      placeholder: "e.g. checkout.created, order.paid"
