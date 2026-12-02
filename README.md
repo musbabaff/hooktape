@@ -47,7 +47,7 @@ Stop fighting broken HMAC headers, expired tunnels, or paid webhook proxy quotas
 | `twilio` | `X-Twilio-Signature` | `Base64(HMAC-SHA1(url + sortedParams))` | `sms.received` |
 | `iyzico` | `X-IYZ-SIGNATURE-V3` | `HMAC-SHA256(v3 composite key)` | `API_AUTH`, `CHECKOUT_FORM_AUTH` |
 
-Need another provider? Adding one takes **~50 lines in a single file** — see [Adding a Provider](#-adding-a-new-provider-5-minute-pr).
+Need another provider? Adding one takes **~50 lines in a single file** — see [Adding a Provider](#adding-a-new-provider-5-minute-pr).
 
 ---
 
