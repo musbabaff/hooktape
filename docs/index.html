@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>hooktape — Free Online Webhook Signature Generator &amp; Verifier (Stripe, GitHub, Shopify, Slack, iyzico)</title>
+  <meta name="description" content="Generate and verify real cryptographic webhook signatures locally in your browser (Stripe, GitHub, Shopify, Slack, Linear, Clerk, Resend, Paddle, Lemon Squeezy, Twilio, iyzico v3, Standard Webhooks). 100% client-side, zero data uploaded." />
+  <meta property="og:title" content="hooktape — Online Webhook Signature Generator & Verifier" />
+  <meta property="og:description" content="Generate real HMAC webhook signatures & copy cURL commands for 12 providers locally in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://musbabaff.github.io/hooktape/" />
+  <link rel="canonical" href="https://musbabaff.github.io/hooktape/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "hooktape",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cross-platform",
+    "url": "https://musbabaff.github.io/hooktape/",
+    "codeRepository": "https://github.com/musbabaff/hooktape",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --bg:#090d16; --panel:#111827; --panel2:#0f172a; --border:#1f2937; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; --bad:#f87171; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .wrap { max-width:1120px; margin:0 auto; padding:24px 18px 64px; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:24px; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand h1 { margin:0; font-size:26px; letter-spacing:-0.03em; }
+    .pill { font-size:12px; padding:3px 10px; border-radius:999px; background:#162033; color:var(--accent); border:1px solid #26344d; font-family:ui-monospace,monospace; }
+    .nav { display:flex; gap:10px; flex-wrap:wrap; }
+    .nav a { color:var(--text); text-decoration:none; font-size:13px; padding:7px 12px; border:1px solid var(--border); border-radius:8px; background:var(--panel); }
+    .nav a:hover { border-color:var(--accent); color:var(--accent); }
+    .hero { margin-bottom:22px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; background:linear-gradient(135deg,#0f172a,#111827); border:1px solid var(--border); border-radius:14px; padding:18px 20px; }
+    .hero p { margin:4px 0 0; color:var(--muted); font-size:14px; }
+    .install { font-family:ui-monospace,monospace; font-size:13px; background:#060a12; border:1px solid var(--border); padding:9px 14px; border-radius:8px; color:var(--ok); cursor:pointer; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:12px; }
+    label { display:block; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:5px; font-weight:600; }
+    select, input, textarea { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:9px 11px; font-size:13.5px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    textarea { min-height:175px; resize:vertical; }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    button { background:var(--accent); color:#041320; border:0; border-radius:8px; padding:9px 14px; font-weight:700; cursor:pointer; font-size:13.5px; }
+    button.sec { background:#1e293b; color:var(--text); border:1px solid #334155; font-weight:600; }
+    .tabs { display:flex; gap:8px; }
+    .tab.active { background:var(--accent); color:#041320; border-color:var(--accent); }
+    pre { margin:0; background:#060a12; border:1px solid var(--border); border-radius:8px; padding:12px; font-family:ui-monospace,monospace; font-size:12.5px; overflow-x:auto; white-space:pre-wrap; word-break:break-word; }
+    .badge-ok { display:inline-block; padding:4px 10px; border-radius:6px; background:rgba(52,211,153,.14); color:var(--ok); border:1px solid rgba(52,211,153,.4); font-weight:700; font-size:13px; }
+    .badge-bad { display:inline-block; padding:4px 10px; border-radius:6px; background:rgba(248,113,113,.14); color:var(--bad); border:1px solid rgba(248,113,113,.4); font-weight:700; font-size:13px; }
+    footer { margin-top:34px; color:var(--muted); font-size:13px; text-align:center; }
+    footer a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>hooktape</h1>
+      <span class="pill">100% Browser WebCrypto</span>
+      <span class="pill">12 Providers</span>
+    </div>
+    <nav class="nav">
+      <a href="https://github.com/musbabaff/hooktape">GitHub</a>
+      <a href="https://www.npmjs.com/package/hooktape">npm</a>
+      <a href="https://musbabaff.github.io/toolveil/">toolveil</a>
+      <a href="https://musbabaff.github.io/dotpact/">dotpact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <strong>Interactive Webhook Signature Generator &amp; Verifier</strong>
+      <p>Compute real cryptographic signatures locally using Web Crypto API — zero secrets leave your browser.</p>
+    </div>
+    <code class="install" onclick="copyText('npx hooktape studio --port 4040', this)" title="Click to copy">npx hooktape studio --port 4040</code>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="row">
+        <div>
+          <label for="provider">Webhook Provider</label>
+          <select id="provider"></select>
+        </div>
+        <div>
+          <label for="timestamp">Unix Timestamp (sec)</label>
+          <input id="timestamp" type="number" />
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="secret">Signing Secret</label>
+          <input id="secret" value="whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw" />
+        </div>
+        <div>
+          <label for="targetUrl">Target URL (for cURL / Twilio)</label>
+          <input id="targetUrl" value="http://localhost:3000/api/webhooks" />
+        </div>
+      </div>
+      <div>
+        <label for="payload">Raw Request Body</label>
+        <textarea id="payload"></textarea>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button onclick="runSign()">Generate Signature</button>
+        <button class="sec" onclick="refreshTs()">Now Timestamp</button>
+        <button class="sec" onclick="loadSample()">Reset Sample</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="sec tab active" id="tabSign" onclick="setMode('sign')">Signed Headers &amp; cURL</button>
+        <button class="sec tab" id="tabVerify" onclick="setMode('verify')">Verify Incoming Header</button>
+      </div>
+
+      <div id="panelSign" style="display:flex;flex-direction:column;gap:12px">
+        <div>
+          <label>Generated HTTP Headers</label>
+          <pre id="outHeaders"></pre>
+        </div>
+        <div>
+          <label>Ready-to-run cURL Command</label>
+          <pre id="outCurl"></pre>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="sec" onclick="copyText(document.getElementById('outCurl').textContent, this)">Copy cURL</button>
+          <button class="sec" onclick="copyText(document.getElementById('outHeaders').textContent, this)">Copy Headers JSON</button>
+        </div>
+      </div>
+
+      <div id="panelVerify" style="display:none;flex-direction:column;gap:12px">
+        <div>
+          <label for="verifyHeader">Paste Signature Header Value</label>
+          <input id="verifyHeader" placeholder="e.g. t=1735689600,v1=..." />
+        </div>
+        <button onclick="runVerify()">Verify Against Payload &amp; Secret</button>
+        <div id="verifyResult"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Powered by <a href="https://github.com/musbabaff/hooktape">hooktape</a> (MIT, 0 runtime dependencies) · Need local capture, live Web Inspector UI &amp; replay? Run <code>npx hooktape studio</code>.
+  </footer>
+</div>
+
+<script>
+const enc = new TextEncoder();
+
+async function hmacBytes(algo, keyBytes, dataStr) {
+  const key = await crypto.subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: algo }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', key, enc.encode(dataStr));
+  return new Uint8Array(sig);
+}
+function toHex(bytes) { return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join(''); }
+function toB64(bytes) { let s = ''; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s); }
+function fromB64(str) {
+  const clean = str.startsWith('whsec_') ? str.slice(6) : str;
+  const bin = atob(clean);
+  return Uint8Array.from(bin, c => c.charCodeAt(0));
+}
+
+const PROVIDERS = {
+  stripe: {
+    name: 'Stripe (Stripe-Signature)',
+    header: 'Stripe-Signature',
+    sample: JSON.stringify({ id: 'evt_3Q9Hooktape01', type: 'payment_intent.succeeded', data: { object: { id: 'pi_01', amount: 4900, currency: 'usd', status: 'succeeded' } } }, null, 2),
+    async sign(payload, secret, ts) {
+      const hex = toHex(await hmacBytes('SHA-256', enc.encode(secret), `${ts}.${payload}`));
+      return { 'Content-Type': 'application/json', 'Stripe-Signature': `t=${ts},v1=${hex}` };
+    }
+  },
+  github: {
+    name: 'GitHub (X-Hub-Signature-256)',
+    header: 'X-Hub-Signature-256',
+    sample: JSON.stringify({ ref: 'refs/heads/main', repository: { full_name: 'musbabaff/hooktape' }, pusher: { name: 'octocat' } }, null, 2),
+    async sign(payload, secret) {
+      const hex = toHex(await hmacBytes('SHA-256', enc.encode(secret), payload));
+      return { 'Content-Type': 'application/json', 'X-GitHub-Event': 'push', 'X-Hub-Signature-256': `sha256=${hex}` };
+    }
+  },
+  shopify: {
+    name: 'Shopify (X-Shopify-Hmac-Sha256)',
+    header: 'X-Shopify-Hmac-Sha256',
+    sample: JSON.stringify({ id: 820982911946154500, email: 'customer@example.com', total_price: '129.00', currency: 'USD' }, null, 2),
+    async sign(payload, secret) {
+      const b64 = toB64(await hmacBytes('SHA-256', enc.encode(secret), payload));
+      return { 'Content-Type': 'application/json', 'X-Shopify-Topic': 'orders/create', 'X-Shopify-Hmac-Sha256': b64 };
+    }
+  },
+  slack: {
+    name: 'Slack (X-Slack-Signature)',
+    header: 'X-Slack-Signature',
+    sample: JSON.stringify({ type: 'event_callback', event: { type: 'app_mention', text: '<@U01BOT> status' } }, null, 2),
+    async sign(payload, secret, ts) {
+      const hex = toHex(await hmacBytes('SHA-256', enc.encode(secret), `v0:${ts}:${payload}`));
+      return { 'Content-Type': 'application/json', 'X-Slack-Request-Timestamp': String(ts), 'X-Slack-Signature': `v0=${hex}` };
+    }
+  },
+  linear: {
+    name: 'Linear (Linear-Signature)',
+    header: 'Linear-Signature',
+    sample: JSON.stringify({ action: 'create', type: 'Issue', data: { identifier: 'ENG-104', title: 'Verify webhooks' } }, null, 2),
+    async sign(payload, secret) {
+      const hex = toHex(await hmacBytes('SHA-256', enc.encode(secret), payload));
+      return { 'Content-Type': 'application/json', 'Linear-Event': 'Issue', 'Linear-Signature': hex };
+    }
+  },
+  'standard-webhooks': {
+    name: 'Standard Webhooks / Clerk / Resend',
+    header: 'webhook-signature',
+    sample: JSON.stringify({ type: 'user.created', data: { id: 'usr_01', email: 'ada@example.com' } }, null, 2),
+    async sign(payload, secret, ts) {
+      const id = 'msg_hooktape01';
+      let key;
+      try { key = fromB64(secret); } catch { key = enc.encode(secret); }
+      const b64 = toB64(await hmacBytes('SHA-256', key, `${id}.${ts}.${payload}`));
+      return { 'Content-Type': 'application/json', 'webhook-id': id, 'webhook-timestamp': String(ts), 'webhook-signature': `v1,${b64}` };
+    }
+  },
+  paddle: {
+    name: 'Paddle Billing (Paddle-Signature)',
+    header: 'Paddle-Signature',
+    sample: JSON.stringify({ event_type: 'transaction.completed', data: { id: 'txn_01', status: 'completed' } }, null, 2),
+    async sign(payload, secret, ts) {
+      const hex = toHex(await hmacBytes('SHA-256', enc.encode(secret), `${ts}:${payload}`));
+      return { 'Content-Type': 'application/json', 'Paddle-Signature': `ts=${ts};h1=${hex}` };
+    }
+  },
+  lemonsqueezy: {
+    name: 'Lemon Squeezy (X-Signature)',
+    header: 'X-Signature',
+    sample: JSON.stringify({ meta: { event_name: 'order_created' }, data: { id: '1001', attributes: { status: 'paid' } } }, null, 2),
+    async sign(payload, secret) {
+      const hex = toHex(await hmacBytes('SHA-256', enc.encode(secret), payload));
+      return { 'Content-Type': 'application/json', 'X-Event-Name': 'order_created', 'X-Signature': hex };
+    }
+  },
+  iyzico: {
+    name: 'iyzico v3 (X-IYZ-SIGNATURE-V3)',
+    header: 'X-IYZ-SIGNATURE-V3',
+    sample: JSON.stringify({ iyziEventType: 'API_AUTH', paymentConversationId: 'conv_001', paymentId: '12345678', status: 'SUCCESS' }, null, 2),
+    async sign(payload, secret) {
+      const p = JSON.parse(payload);
+      const base = p.token
+        ? `${secret}${p.iyziEventType||''}${p.token}${p.paymentConversationId||''}${p.paymentId||''}${p.status||''}`
+        : `${secret}${p.iyziEventType||''}${p.paymentConversationId||''}${p.paymentId||''}${p.status||''}`;
+      const hex = toHex(await hmacBytes('SHA-256', enc.encode(secret), base));
+      return { 'Content-Type': 'application/json', 'X-IYZ-SIGNATURE-V3': hex };
+    }
+  },
+  twilio: {
+    name: 'Twilio (X-Twilio-Signature)',
+    header: 'X-Twilio-Signature',
+    sample: 'MessageSid=SM0001&From=%2B15550100&Body=Hello+hooktape',
+    async sign(payload, secret, _ts, url) {
+      const params = new URLSearchParams(payload);
+      const keys = Array.from(new Set(params.keys())).sort();
+      let base = url;
+      for (const k of keys) for (const v of params.getAll(k)) base += k + v;
+      const b64 = toB64(await hmacBytes('SHA-1', enc.encode(secret), base));
+      return { 'Content-Type': 'application/x-www-form-urlencoded', 'X-Twilio-Signature': b64 };
+    }
+  }
+};
+
+const sel = document.getElementById('provider');
+for (const [id, p] of Object.entries(PROVIDERS)) {
+  const opt = document.createElement('option');
+  opt.value = id; opt.textContent = p.name;
+  sel.appendChild(opt);
+}
+sel.addEventListener('change', () => { loadSample(); runSign(); });
+
+function refreshTs() { document.getElementById('timestamp').value = Math.floor(Date.now() / 1000); runSign(); }
+function loadSample() { document.getElementById('payload').value = PROVIDERS[sel.value].sample; }
+function setMode(m) {
+  document.getElementById('panelSign').style.display = m === 'sign' ? 'flex' : 'none';
+  document.getElementById('panelVerify').style.display = m === 'verify' ? 'flex' : 'none';
+  document.getElementById('tabSign').classList.toggle('active', m === 'sign');
+  document.getElementById('tabVerify').classList.toggle('active', m === 'verify');
+}
+
+async function runSign() {
+  const p = PROVIDERS[sel.value];
+  const payload = document.getElementById('payload').value;
+  const secret = document.getElementById('secret').value;
+  const ts = Number(document.getElementById('timestamp').value) || Math.floor(Date.now() / 1000);
+  const url = document.getElementById('targetUrl').value;
+  try {
+    const headers = await p.sign(payload, secret, ts, url);
+    document.getElementById('outHeaders').textContent = JSON.stringify(headers, null, 2);
+    const hdrFlags = Object.entries(headers).map(([k, v]) => `-H ${JSON.stringify(k + ': ' + v)}`).join(' \\\n  ');
+    document.getElementById('outCurl').textContent = `curl -X POST ${JSON.stringify(url)} \\\n  ${hdrFlags} \\\n  --data-raw ${JSON.stringify(payload)}`;
+    document.getElementById('verifyHeader').value = headers[p.header] || '';
+  } catch (e) {
+    document.getElementById('outHeaders').textContent = 'Error: ' + e.message;
+  }
+}
+
+async function runVerify() {
+  const p = PROVIDERS[sel.value];
+  const payload = document.getElementById('payload').value;
+  const secret = document.getElementById('secret').value;
+  const ts = Number(document.getElementById('timestamp').value);
+  const url = document.getElementById('targetUrl').value;
+  const given = document.getElementById('verifyHeader').value.trim();
+  const resEl = document.getElementById('verifyResult');
+  try {
+    const expected = (await p.sign(payload, secret, ts, url))[p.header];
+    if (given === expected) {
+      resEl.innerHTML = `<span class="badge-ok">VALID SIGNATURE</span><p style="color:#94a3b8;font-size:13px">Exact match for <code>${p.header}</code>.</p>`;
+    } else {
+      resEl.innerHTML = `<span class="badge-bad">INVALID SIGNATURE</span><p style="color:#94a3b8;font-size:13px">Expected: <code>${expected}</code></p>`;
+    }
+  } catch (e) {
+    resEl.innerHTML = `<span class="badge-bad">ERROR</span> ${e.message}`;
+  }
+}
+
+function copyText(txt, el) {
+  navigator.clipboard.writeText(txt);
+  const orig = el.textContent;
+  el.textContent = 'Copied!';
+  setTimeout(() => { el.textContent = orig; }, 1200);
+}
+
+loadSample();
+refreshTs();
+</script>
+</body>
+</html>

@@ -14,6 +14,8 @@
 
 **hooktape** is a zero-dependency local webhook studio, cryptographic signature generator, inspector, and deterministic replay CLI for modern backends.
 
+> **Try it in your browser (100% local WebCrypto):** [musbabaff.github.io/hooktape](https://musbabaff.github.io/hooktape/)
+
 Stop fighting broken HMAC headers, expired tunnels, or paid webhook proxy quotas just to test a `payment_intent.succeeded` handler locally.
 
 ---
